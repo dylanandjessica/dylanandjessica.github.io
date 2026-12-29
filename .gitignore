@@ -1,3 +1,6 @@
 .DS_Store
 _private/
 _photos-originals/
+node_modules/
+.netlify/
+package-lock.json
