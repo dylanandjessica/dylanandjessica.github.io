@@ -27,6 +27,7 @@ function doPost(e) {
       i === 1 ? p.song : '', i === 1 ? p.note : ''].map(clean));
   }
 
+  var totals;
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
@@ -37,6 +38,7 @@ function doPost(e) {
     }
     sheet.getRange(sheet.getLastRow() + 1, 1, rows.length, HEADINGS.length).setValues(rows);
     SpreadsheetApp.flush();
+    totals = countUp(sheet.getRange(2, 1, sheet.getLastRow() - 1, HEADINGS.length).getValues());
   } finally {
     lock.releaseLock();
   }
@@ -47,10 +49,28 @@ function doPost(e) {
       var lines = rows.map(function (r) { return r[4] + (r[5] ? ': ' + r[5] : '') + (r[6] ? ' (' + r[6] + ')' : ''); });
       MailApp.sendEmail(NOTIFY_EMAIL,
         'RSVP: ' + p.name + (p.attending === 'Yes' ? ' is coming, party of ' + count : ' can\'t make it'),
-        lines.concat(['', 'Email: ' + p.email, p.song ? 'Song: ' + p.song : '', p.note ? 'Note: ' + p.note : '']).join('\n'));
+        lines.concat(['', 'Email: ' + p.email, p.song ? 'Song: ' + p.song : '', p.note ? 'Note: ' + p.note : '', '', totals, '',
+          'See everyone: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl()]).join('\n'));
     } catch (err) { console.error(err); }
   }
   return reply(true);
+}
+
+/* Running totals for the email. If someone replies twice, only their latest reply counts. */
+function countUp(rows) {
+  var latest = {}, coming = 0, cant = 0, meals = {};
+  rows.forEach(function (r) {
+    var who = String(r[2]).trim().toLowerCase(), when = new Date(r[0]).getTime();
+    if (!latest[who] || when >= latest[who]) latest[who] = when;
+  });
+  rows.forEach(function (r) {
+    if (new Date(r[0]).getTime() !== latest[String(r[2]).trim().toLowerCase()]) return;
+    if (r[3] !== 'Yes') { cant++; return; }
+    coming++;
+    if (r[5]) meals[r[5]] = (meals[r[5]] || 0) + 1;
+  });
+  return 'So far: ' + coming + ' coming, ' + cant + (cant === 1 ? ' reply' : ' replies') + ' saying no.\n' +
+    'Dinners: ' + (Object.keys(meals).sort().map(function (m) { return meals[m] + ' ' + m; }).join(', ') || 'none yet');
 }
 
 /* Keep text as text, so nothing a guest types can run as a spreadsheet formula. */
