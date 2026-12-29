@@ -103,7 +103,7 @@ document.documentElement.classList.add('js');
     while (list.children.length < n) {
       var i = list.children.length + 1;
       var guest = template.content.cloneNode(true).firstElementChild;
-      guest.querySelector('.guest__title').textContent = i === 1 ? 'Your dinner' : 'Guest ' + i;
+      guest.querySelector('.guest__title').textContent = i === 1 ? 'You' : 'Guest ' + i;
       if (i === 1) guest.querySelector('.guest__name').remove();
       guest.querySelectorAll('[data-field]').forEach(function (el) {
         el.name = el.dataset.field + '_' + i;
@@ -128,7 +128,7 @@ document.documentElement.classList.add('js');
     if (f.attending.value === 'No') return true;
     for (var i = 1; i <= Number(count.value); i++) {
       if (i > 1 && !f['guest_' + i].value.trim()) return ask('Add a name for guest ' + i + '.', f['guest_' + i]);
-      if (!f['meal_' + i].value) return ask('Pick a dinner for ' + (i === 1 ? 'yourself' : f['guest_' + i].value.trim()) + '.', f['meal_' + i][0]);
+      if (f['meal_' + i] && !f['meal_' + i].value) return ask('Pick a dinner for ' + (i === 1 ? 'yourself' : f['guest_' + i].value.trim()) + '.', f['meal_' + i][0]);
     }
     return true;
   }

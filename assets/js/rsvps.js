@@ -31,10 +31,15 @@
       if (!r.coming) { d.no++; return; }
       r.guests.forEach(function (g) {
         d.guests.push(g);
-        d.meals[g.meal || 'Not picked'] = (d.meals[g.meal || 'Not picked'] || 0) + 1;
         if (g.dietary) d.allergies.push(g);
       });
     });
+    /* The form only asks about dinner if the caterer needs a choice, so leave it out when nobody was asked */
+    if (d.guests.some(function (g) { return g.meal; })) d.guests.forEach(function (g) {
+      var m = g.meal || 'Not picked';
+      d.meals[m] = (d.meals[m] || 0) + 1;
+    });
+    d.hasMeals = Object.keys(d.meals).length > 0;
     d.guests.sort(function (a, b) { return a.name.localeCompare(b.name); });
     return d;
   }
@@ -53,7 +58,7 @@
       if (r.old) a.append(el('p', 'Not counted: they sent a newer reply.'));
       if (r.guests.length) {
         var ul = el('ul');
-        r.guests.forEach(function (g) { ul.append(el('li', g.name + ': ' + (g.meal || 'no dinner picked') + (g.dietary ? ' (' + g.dietary + ')' : ''))); });
+        r.guests.forEach(function (g) { ul.append(el('li', g.name + (g.meal ? ': ' + g.meal : '') + (g.dietary ? ' (' + g.dietary + ')' : ''))); });
         a.append(ul);
       }
       if (r.song) a.append(el('p', 'Song: ' + r.song));
@@ -90,7 +95,10 @@
     return {
       title: 'Dylan & Jessica: dinner list',
       line: 'June 9, 2027. As of ' + new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + '. ' + data.guests.length + (data.guests.length === 1 ? ' guest.' : ' guests.'),
-      tables: [
+      tables: !data.hasMeals ? [
+        ['Allergies and dietary needs', ['Guest', 'Needs'], data.allergies.map(function (g) { return [g.name, g.dietary]; })],
+        ['Every guest', ['Guest', 'Allergies or dietary needs'], data.guests.map(function (g) { return [g.name, g.dietary]; })]
+      ] : [
         ['Dinner counts', ['Dinner', 'How many'], Object.keys(data.meals).sort().map(function (m) { return [m, String(data.meals[m])]; })],
         ['Allergies and dietary needs', ['Guest', 'Needs', 'Dinner'], data.allergies.map(function (g) { return [g.name, g.dietary, g.meal]; })],
         ['Every guest', ['Guest', 'Dinner', 'Allergies or dietary needs'], data.guests.map(function (g) { return [g.name, g.meal, g.dietary]; })]
