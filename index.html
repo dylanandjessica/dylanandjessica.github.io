@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Special+Elite&family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="assets/css/vhs.css?v=2">
+  <link rel="stylesheet" href="assets/css/vhs.css?v=3">
 </head>
 <body class="show-placeholders theme-vhs">
   <a class="skip" href="#main">Skip to content</a>
@@ -28,15 +28,6 @@
           <button class="btn btn--ghost" type="button" id="song-toggle" aria-pressed="false" hidden><span class="song-label">Play our song</span></button>
         </div>
         <audio id="song" src="assets/music/our-song.mp3" preload="none" loop></audio>
-        <div class="countdown vcr" data-date="2027-06-09T17:15:00-04:00" role="group" aria-label="Countdown to the ceremony">
-          <div class="vcr__screen">
-            <p><span data-unit="days">000</span><small>days</small></p>
-            <p><span data-unit="hours">00</span><small>hours</small></p>
-            <p><span data-unit="minutes">00</span><small>min</small></p>
-            <p><span data-unit="seconds">00</span><small>sec</small></p>
-          </div>
-          <p class="vcr__label">until check-in</p>
-        </div>
       </div>
       <button class="vhs" type="button" id="vhs" aria-describedby="vhs-title" aria-label="VHS box: A Very Shining Wedding, starring Dylan and Jessica. Pull out the tape.">
         <span class="tape" aria-hidden="true">
@@ -60,11 +51,24 @@
         </span>
       </button>
       <p class="sr" id="vhs-title" role="status"></p>
+      <div class="countdown vcr" data-date="2027-06-09T17:15:00-04:00" role="group" aria-label="Countdown to the ceremony">
+        <div class="vcr__screen">
+          <p><span data-unit="days">000</span><small>days</small></p>
+          <p><span data-unit="hours">00</span><small>hours</small></p>
+          <p><span data-unit="minutes">00</span><small>min</small></p>
+          <p><span data-unit="seconds">00</span><small>sec</small></p>
+        </div>
+        <p class="vcr__label">until check-in</p>
+      </div>
     </div>
   </header>
 
   <nav class="nav" aria-label="Sections">
-    <ul>
+    <div class="nav__bar">
+      <a class="nav__date" href="#top">June 9, 2027</a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu"><span class="nav__word">Menu</span><span class="nav__lines" aria-hidden="true"></span></button>
+    </div>
+    <ul id="menu">
       <li><a href="#us">Us</a></li>
       <li><a href="#schedule">Schedule</a></li>
       <li><a href="#locations">Locations</a></li>
@@ -190,7 +194,7 @@
             </li>
           </ul>
           <aside class="venue-note">
-            <figure class="venue-snap"><img src="assets/img/luray/organ-room.webp" alt="The organ room in Luray Caverns, with the Great Stalacpipe Organ console under the stalactites" width="2000" height="1499" loading="lazy"><figcaption>The organ room. The ceremony is in here.</figcaption></figure>
+            <figure class="ballroom venue-snap"><img src="assets/img/luray/organ-room.webp" alt="The organ room in Luray Caverns, with the Great Stalacpipe Organ console under the stalactites" width="2000" height="1499" loading="lazy"><figcaption>The organ room<br>The ceremony is in here</figcaption></figure>
             <h3>About the venue</h3>
             <p>We're getting married in the organ room. Luray Caverns is home to the Great Stalacpipe Organ, which plays music by tapping stalactites across three acres of cave. Luray calls it the world's largest musical instrument.</p>
             <p>Dream Lake is only about 20 inches deep, but it mirrors the ceiling so well it looks bottomless. Weddings happen after the tours close, so the cave is all ours.</p>
@@ -368,7 +372,7 @@
   </footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script src="assets/js/site.js?v=2"></script>
+  <script src="assets/js/site.js?v=3"></script>
   <script src="assets/js/vhs.js?v=2"></script>
 </body>
 </html>

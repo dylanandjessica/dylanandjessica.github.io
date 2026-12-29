@@ -1,5 +1,25 @@
 document.documentElement.classList.add('js');
 
+/* Phone menu */
+(function () {
+  var nav = document.querySelector('.nav');
+  var btn = nav.querySelector('.nav__toggle');
+  var word = nav.querySelector('.nav__word');
+  function set(open) {
+    nav.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', open);
+    word.textContent = open ? 'Close' : 'Menu';
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    document.querySelectorAll('body > header, body > main, body > footer').forEach(function (el) { el.inert = open; });
+  }
+  btn.addEventListener('click', function () { set(!nav.classList.contains('is-open')); });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && nav.classList.contains('is-open')) { set(false); btn.focus(); }
+  });
+  window.matchMedia('(min-width: 56rem)').addEventListener('change', function () { set(false); });
+})();
+
 /* Countdown */
 (function () {
   var box = document.querySelector('.countdown');
