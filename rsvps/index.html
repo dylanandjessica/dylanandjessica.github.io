@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RSVPs | Dylan &amp; Jessica</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/rsvps.css?v=1">
+</head>
+<body data-endpoint="">
+  <header class="top"><h1>The guest list</h1></header>
+  <main>
+    <form class="card door" id="door">
+      <label for="passcode">Passcode</label>
+      <input id="passcode" type="password" autocomplete="current-password" required>
+      <button class="btn" type="submit">Open the guest list</button>
+      <p id="door-status" role="status" aria-live="polite"></p>
+    </form>
+    <div id="list" hidden>
+      <section class="card" aria-labelledby="count-title">
+        <h2 id="count-title">So far</h2>
+        <dl class="totals" id="totals"></dl>
+      </section>
+      <section class="card" aria-labelledby="caterer-title">
+        <h2 id="caterer-title">For the caterer</h2>
+        <p>Dinner counts, allergies, and who's having what. Emails and notes are left out.</p>
+        <div class="btns">
+          <button class="btn" type="button" id="pdf">Download PDF</button>
+          <button class="btn btn--line" type="button" id="doc">Open as Google Doc</button>
+        </div>
+        <p id="caterer-status" role="status" aria-live="polite"></p>
+      </section>
+      <section class="card" aria-labelledby="replies-title">
+        <h2 id="replies-title">Everyone's replies</h2>
+        <div id="replies"></div>
+      </section>
+      <p class="end"><button class="plain" type="button" id="leave">Lock this page</button></p>
+    </div>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" integrity="sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js" integrity="sha384-fCAW/rDWORTbQXSiB7mOg0QtQ5c+r0f544y6XoKjuVva0nMBlCpNUjiFeG5iMdS3" crossorigin="anonymous"></script>
+  <script src="../assets/js/rsvps.js?v=1"></script>
+</body>
+</html>

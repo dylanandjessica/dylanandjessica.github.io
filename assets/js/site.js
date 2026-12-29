@@ -66,7 +66,7 @@ document.documentElement.classList.add('js');
   });
 })();
 
-/* RSVP: posts to a Google Apps Script web app that adds a row per guest to her Google Sheet */
+/* RSVP: saves each reply through rsvp-backend */
 (function () {
   var form = document.getElementById('rsvp-form');
   if (!form) return;
@@ -123,7 +123,7 @@ document.documentElement.classList.add('js');
     if (!complete()) return;
     var endpoint = form.dataset.endpoint;
     if (!endpoint) {
-      status.textContent = 'Preview only: RSVPs start saving once the Google Sheet is connected.';
+      status.textContent = 'Preview only: RSVPs start saving once the guest list is connected.';
       return;
     }
     var coming = form.elements.attending.value === 'Yes';
