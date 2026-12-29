@@ -64,9 +64,13 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 2px
 
 /* ---------- Hero: the rental ---------- */
 .hero { position: relative; background: var(--night); overflow: hidden; padding: clamp(2.6rem, 1.6rem + 4vw, 5rem) 0 clamp(3rem, 2rem + 4vw, 5.5rem); }
-/* the stripes from the tape sleeve, blown up behind the box */
-.hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(168deg, transparent 66%, var(--blood) 66% 73%, var(--ember) 73% 80%, var(--mustard) 80% 87%, transparent 87%); }
-@media (min-width: 56rem) { .hero::before { background: linear-gradient(112deg, transparent 60%, var(--blood) 60% 69%, var(--ember) 69% 78%, var(--mustard) 78% 87%, transparent 87%); } }
+/* phones and tablets: the hotel carpet, dimmed behind the words and full color around the tape */
+@media (max-width: 55.99rem) {
+  .hero { background: linear-gradient(rgba(23,16,13,0.74) 0 50%, rgba(23,16,13,0.05) 72%), #1d120e url(../img/vhs/carpet.svg) center top / 6rem auto; }
+  .hero .hero__names { font-size: min(21vw, 7.4rem); }
+}
+/* computers: the stripes from the tape sleeve, blown up behind the box */
+@media (min-width: 56rem) { .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(112deg, transparent 60%, var(--blood) 60% 69%, var(--ember) 69% 78%, var(--mustard) 78% 87%, transparent 87%); } }
 .hero .wrap { position: relative; }
 .hero__grid { display: grid; gap: var(--space-l); align-items: center; }
 @media (min-width: 56rem) { .hero__grid { grid-template-columns: 1.1fr 1fr; gap: 4rem; } }
@@ -89,7 +93,7 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 2px
 @media (max-width: 36rem) { .vcr { display: grid; justify-items: stretch; padding: 0.7rem 0.7rem 0.9rem; } .vcr__screen { justify-content: space-evenly; gap: 0.5rem; padding-inline: 0.5rem; } .vcr__label { text-align: center; } }
 
 /* Box and tape */
-.vhs { --w: min(56vw, 20.5rem); --k: 0.9; display: block; position: relative; width: calc(var(--w) * 1.52); aspect-ratio: 1.52 / 1.86; margin: 0 auto; padding: 0; border: 0; background: none; color: var(--white); font: inherit; transform: rotate(-3deg); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.vhs { --w: min(56vw, 20.5rem); --k: 0.9; display: block; position: relative; width: calc(var(--w) * 1.52); aspect-ratio: 1.52 / 1.86; margin: 0 auto; padding: 0; border: 0; background: none; color: var(--white); font: inherit; transform: rotate(-3deg); cursor: pointer; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
 .vhs span { display: block; }
 .vhs:focus-visible { outline-offset: 10px; }
 @media (min-width: 30rem) { .vhs { --k: 1.06; } }

@@ -1,4 +1,4 @@
-/* The box: hover, tap or scroll to it and the tape pulls out with a surprise title. Each pull is a new one. */
+/* The box: hover, tap, swipe or scroll to it and the tape pulls out with a surprise title. Each pull is a new one. */
 (function () {
   var box = document.getElementById('vhs');
   if (!box) return;
@@ -24,7 +24,24 @@
   box.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') pull(); });
   box.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') stow(); });
   box.addEventListener('blur', stow);
+
+  /* Touch: a sideways swipe slides the tape back in the sleeve, or pulls it out if it's already in */
+  var from = null, swiped = false;
+  box.addEventListener('touchstart', function (e) {
+    var t = e.touches[0];
+    from = e.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null;
+    swiped = false;
+  }, { passive: true });
+  box.addEventListener('touchmove', function (e) {
+    if (!from) return;
+    var x = Math.abs(e.touches[0].clientX - from.x), y = Math.abs(e.touches[0].clientY - from.y);
+    if (x < 24 || x < y) return;
+    from = null; swiped = true;
+    if (out) stow(); else pull(6000);
+  }, { passive: true });
+
   box.addEventListener('click', function () {
+    if (swiped) { swiped = false; return; }
     if (out) next();
     pull(6000);
     say.textContent = 'The tape says: ' + eggs[at].dataset.title;
