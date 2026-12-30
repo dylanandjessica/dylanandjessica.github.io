@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Special+Elite&family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="assets/css/vhs.css?v=4">
+  <link rel="stylesheet" href="assets/css/vhs.css?v=7">
 </head>
 <body class="theme-vhs">
   <a class="skip" href="#main">Skip to content</a>
@@ -23,11 +23,6 @@
         <p class="hero__what">are getting married in a cave.</p>
         <p class="hero__when"><strong>Wednesday, June 9, 2027</strong><br>Luray Caverns, Virginia</p>
         <p class="hero__line">We're so excited to celebrate our big day with you. Let's get weird.</p>
-        <div class="btn-row">
-          <a class="btn" href="#rsvp">RSVP</a>
-          <a class="btn btn--ghost" href="#stay">Book your stay</a>
-          <button class="btn btn--ghost" type="button" id="song-toggle" aria-pressed="false" hidden><span class="song-label">Play our song</span></button>
-        </div>
         <audio id="song" src="assets/music/our-song.mp3" preload="none" loop></audio>
       </div>
       <button class="vhs" type="button" id="vhs" aria-describedby="vhs-title" aria-label="VHS box: A Very Shining Wedding, starring Dylan and Jessica. Pull out the tape.">
@@ -52,15 +47,6 @@
         </span>
       </button>
       <p class="sr" id="vhs-title" role="status"></p>
-      <div class="countdown vcr" data-date="2027-06-09T17:15:00-04:00" role="group" aria-label="Countdown to the ceremony">
-        <div class="vcr__screen">
-          <p><span data-unit="days">000</span><small>days</small></p>
-          <p><span data-unit="hours">00</span><small>hours</small></p>
-          <p><span data-unit="minutes">00</span><small>min</small></p>
-          <p><span data-unit="seconds">00</span><small>sec</small></p>
-        </div>
-        <p class="vcr__label">until check-in</p>
-      </div>
     </div>
   </header>
 
@@ -83,6 +69,29 @@
   <main id="main">
     <section class="us" id="us" aria-labelledby="us-title">
       <div class="wrap">
+        <div class="manuscript">
+        <div class="intro">
+          <img class="intro__stamp" src="assets/img/photos/stamp.webp?v=1" alt="A burgundy postage stamp of Jessica and Dylan by the water, signed with a big script D and J" width="1200" height="960">
+          <p class="intro__first">Beneath the earth, among ancient stone and shadow, we say “I do.”</p>
+          <p>We invite our closest souls to descend with us into the caverns for an intimate night of vows, candlelight, and celebration. Within these pages, you’ll find everything you need to prepare for our underground gathering, from the ceremony schedule and attire notes to travel details and your RSVP. Thank you for being part of our story; we cannot wait to share this unforgettable night with you.</p>
+        </div>
+        </div>
+        <div class="enter">
+          <div class="btn-row btn-row--center">
+            <a class="btn" href="#rsvp">RSVP</a>
+            <a class="btn btn--ghost" href="#stay">Book your stay</a>
+            <button class="btn btn--ghost" type="button" id="song-toggle" aria-pressed="false" hidden><span class="song-label">Play our song</span></button>
+          </div>
+          <div class="countdown vcr" data-date="2027-06-09T17:15:00-04:00" role="group" aria-label="Countdown to the ceremony">
+            <div class="vcr__screen">
+              <p><span data-unit="days">000</span><small>days</small></p>
+              <p><span data-unit="hours">00</span><small>hours</small></p>
+              <p><span data-unit="minutes">00</span><small>min</small></p>
+              <p><span data-unit="seconds">00</span><small>sec</small></p>
+            </div>
+            <p class="vcr__label">until check-in</p>
+          </div>
+        </div>
         <h2 id="us-title">The guests of honor</h2>
       </div>
       <div class="wrap">
@@ -90,9 +99,6 @@
       </div>
       <div class="us__below">
         <div class="wrap">
-          <div class="us__story">
-            <p class="tbd">Our story is still in the typewriter. So far it's just the same sentence over and over. Check back soon for how we met, the proposal, and why on earth we picked a cave.</p>
-          </div>
           <div class="cards">
             <figure class="card"><img src="assets/img/photos/power-pose.webp" alt="Jessica and Dylan striking a pose" loading="lazy" width="1280" height="1600"><figcaption>Come party with us</figcaption></figure>
             <figure class="card"><img src="assets/img/photos/proposal-kiss.webp" alt="Jessica kissing Dylan right after he proposed" loading="lazy" width="1179" height="1571"><figcaption>She said yes</figcaption></figure>
@@ -367,6 +373,6 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="assets/js/site.js?v=5"></script>
-  <script src="assets/js/vhs.js?v=2"></script>
+  <script src="assets/js/vhs.js?v=3"></script>
 </body>
 </html>

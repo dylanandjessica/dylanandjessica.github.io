@@ -60,3 +60,35 @@
     window.addEventListener('scroll', go, { passive: true });
   }
 })();
+
+/* The first line of the letter types itself, once, when it scrolls into view */
+(function () {
+  var line = document.querySelector('.intro__first');
+  if (!line || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (line.getBoundingClientRect().top < 0) return;
+  var text = line.textContent, keys = [];
+  var full = document.createElement('span'); full.className = 'sr'; full.textContent = text;
+  var show = document.createElement('span'); show.setAttribute('aria-hidden', 'true');
+  text.split(' ').forEach(function (w, i) {
+    if (i) show.appendChild(document.createTextNode(' '));
+    var word = document.createElement('span'); word.className = 'word';
+    w.split('').forEach(function (c) {
+      var k = document.createElement('span'); k.className = 'typebar'; k.textContent = c;
+      word.appendChild(k); keys.push(k);
+    });
+    show.appendChild(word);
+  });
+  line.textContent = ''; line.appendChild(full); line.appendChild(show);
+  var at = 0;
+  function hit() {
+    if (at) keys[at - 1].classList.remove('is-last');
+    if (at === keys.length) return;
+    var k = keys[at++]; k.classList.add('is-hit', 'is-last');
+    setTimeout(hit, /[,.]/.test(k.textContent) ? 330 : 38 + Math.random() * 50);
+  }
+  var io = new IntersectionObserver(function (e) {
+    if (!e[0].isIntersecting) return;
+    io.disconnect(); setTimeout(hit, 250);
+  }, { threshold: 0.6 });
+  io.observe(line);
+})();
