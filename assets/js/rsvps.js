@@ -114,7 +114,7 @@
       y += 34;
       if (y > 690) { pdf.addPage(); y = 60; }
       pdf.setFont('helvetica', 'bold').setFontSize(14).text(t[0], 48, y);
-      pdf.autoTable({ startY: y + 8, margin: 48, head: [t[1]], body: t[2].length ? t[2] : [['None so far', '', ''].slice(0, t[1].length)], theme: 'grid', styles: { fontSize: 11, cellPadding: 5 }, headStyles: { fillColor: [194, 45, 28] } });
+      pdf.autoTable({ startY: y + 8, margin: 48, head: [t[1]], body: t[2].length ? t[2] : [['None so far', '', ''].slice(0, t[1].length)], theme: 'grid', styles: { fontSize: 11, cellPadding: 5 }, headStyles: { fillColor: [110, 10, 24] } });
       y = pdf.lastAutoTable.finalY;
     });
     return pdf;

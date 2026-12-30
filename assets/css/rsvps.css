@@ -1,29 +1,32 @@
-/* The couple's private guest list */
-@font-face { font-family: "Caretaker"; src: url(../fonts/caretaker.woff2?v=2) format("woff2"); font-display: swap; }
-:root { --night: #17100d; --blood: #c22d1c; --ember: #e2692a; --mustard: #f2ac3d; --white: #f7ecd9; }
+/* The couple's private guest list: the red cathedral, black panels, fine gold lines */
+:root { --night: #050304; --blood: #a10d20; --ember: #ff6b7a; --gilt: #d3ab62; --bone: #efe5d2; --title: "Manufacturing Consent", "Old English Text MT", Georgia, serif; }
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; min-height: 100vh; color: var(--night); background: #1d120e url(../img/vhs/carpet.svg) center top / 6.5rem auto; font: 400 1.15rem/1.5 "Anton", Impact, sans-serif; letter-spacing: 0.02em; }
-h1, h2 { font-family: "Caretaker", "Arial Black", sans-serif; font-weight: 400; line-height: 1; margin: 0; letter-spacing: 0; }
-.top { background: linear-gradient(to top, var(--mustard) 0 8px, var(--ember) 8px 16px, var(--blood) 16px); color: var(--white); padding: 1.6rem 1rem 2.6rem; text-align: center; }
-h1 { font-size: clamp(2.4rem, 11vw, 4.2rem); }
-h2 { font-size: clamp(1.8rem, 7vw, 2.4rem); margin-bottom: 0.9rem; }
+body { margin: 0; min-height: 100vh; color: var(--bone); background: var(--night); font: 400 1.25rem/1.5 "EB Garamond", "IM Fell DW Pica", Georgia, serif; font-synthesis: none; font-variant-numeric: lining-nums; -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; z-index: -1; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; background: linear-gradient(rgba(5,3,4,0.35), rgba(5,3,4,0.15)), url(../img/dracula/film/p-nave.webp?v=3) 50% 50% / cover no-repeat; }
+@media (min-aspect-ratio: 1/1) { body::before { background-image: linear-gradient(rgba(5,3,4,0.35), rgba(5,3,4,0.15)), url(../img/dracula/film/w-nave.webp?v=3); } }
+h1, h2 { font-family: var(--title); font-weight: 400; line-height: 1; margin: 0; }
+.top { padding: 2.4rem 1rem 0.6rem; text-align: center; text-shadow: 0 0 0.3rem var(--night), 0 0 1.4rem var(--night), 0 0 2.4rem var(--night); }
+h1 { font-size: clamp(3rem, 14vw, 5.4rem); }
+h1::after { content: ""; display: block; width: min(17.5rem, 100%); aspect-ratio: 300 / 28; margin: 0.6rem auto 0; background: url(../img/dracula/divider.svg?v=1) 50% 50% / contain no-repeat; }
+h2 { font-size: clamp(2.2rem, 9vw, 2.9rem); margin-bottom: 0.9rem; }
 main { max-width: 52rem; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
-#list { display: grid; gap: 1.25rem; }
-.card { background: var(--white); border-radius: 14px; padding: clamp(1.2rem, 4vw, 2rem); min-width: 0; }
+#list { display: grid; gap: 1.4rem; }
+.card { position: relative; background: rgba(5,3,4,0.86); border: 1px solid var(--gilt); padding: clamp(1.5rem, 5vw, 2.4rem); min-width: 0; }
+.card::before { content: ""; position: absolute; inset: 5px; border: 1px solid rgba(211,171,98,0.35); pointer-events: none; }
 .card p { margin: 0 0 1rem; } .card p:last-child { margin: 0; } p:empty { display: none; }
-.door { display: grid; gap: 0.7rem; max-width: 26rem; margin: 1.5rem auto; }
-input { width: 100%; font: inherit; min-height: 3.1rem; padding: 0.6rem 0.8rem; background: #fffaf0; border: 2px solid #8a6f58; border-radius: 4px; }
+.door { display: grid; gap: 0.8rem; max-width: 26rem; margin: 1.5rem auto; }
+input { width: 100%; font: inherit; min-height: 3.1rem; padding: 0.6rem 0.8rem; color: var(--bone); background: rgba(5,3,4,0.7); border: 1px solid rgba(239,229,210,0.65); border-radius: 0; }
 .btns { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; }
-.btn { font: inherit; min-height: 3.1rem; padding: 0.5rem 1.4rem; color: var(--white); background: var(--blood); border: 3px solid var(--blood); border-radius: 4px; cursor: pointer; }
-.btn:hover { background: var(--night); border-color: var(--night); color: var(--white); }
-.btn--line { background: none; color: var(--night); border-color: var(--night); }
-.plain { font: inherit; font-size: 1rem; color: inherit; background: none; border: 0; padding: 0.6rem 0; text-decoration: underline; cursor: pointer; }
-:focus-visible { outline: 3px solid var(--ember); outline-offset: 3px; }
-.totals { display: flex; flex-wrap: wrap; gap: 0.8rem 2rem; margin: 0; }
-.totals div { display: grid; } .totals dt { order: 2; } .totals dd { margin: 0; font-size: 2.6rem; line-height: 1.1; color: var(--blood); }
-.reply { border-top: 4px solid var(--mustard); padding: 0.9rem 0; overflow-wrap: anywhere; }
-.reply h3 { font: inherit; font-size: 1.4rem; line-height: 1.2; margin: 0; }
-.reply p, .reply ul { margin: 0.2rem 0 0; } .reply ul { padding-left: 1.2rem; }
+.btn { font: 400 1.5rem/1.1 var(--title); min-height: 3.1rem; padding: 0.5rem 1.4rem; color: #fff1e6; background: var(--blood); border: 1px solid var(--blood); cursor: pointer; }
+.btn:hover { background: var(--bone); border-color: var(--bone); color: #2b0508; }
+.btn--line { background: none; color: var(--bone); border-color: rgba(239,229,210,0.6); }
+.plain { font: inherit; font-size: 1.1rem; color: var(--gilt); background: none; border: 0; padding: 0.6rem 0; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; }
+.totals { display: flex; flex-wrap: wrap; gap: 0.8rem 2.4rem; margin: 0; }
+.totals div { display: grid; } .totals dt { order: 2; } .totals dd { margin: 0; font-size: 3.4rem; line-height: 1; color: var(--gilt); }
+.reply { border-top: 1px solid rgba(224,52,74,0.5); padding: 1.1rem 0; overflow-wrap: anywhere; }
+.reply h3 { font: inherit; font-size: 1.55rem; line-height: 1.2; margin: 0; color: var(--gilt); }
+.reply p, .reply ul { margin: 0.25rem 0 0; } .reply ul { padding-left: 1.2rem; }
 .reply--old { opacity: 0.7; }
-.end { text-align: center; } .end .plain { color: var(--white); background: var(--night); padding: 0.6rem 1.2rem; border-radius: 4px; }
+.end { text-align: center; } .end .plain { background: rgba(5,3,4,0.86); padding: 0.6rem 1.2rem; }

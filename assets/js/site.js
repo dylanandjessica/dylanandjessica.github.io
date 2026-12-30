@@ -38,29 +38,6 @@
   setInterval(tick, 1000);
 })();
 
-/* Our song: the button only appears if the music file loads */
-(function () {
-  var audio = document.getElementById('song');
-  var btn = document.getElementById('song-toggle');
-  if (!audio || !btn) return;
-  fetch(audio.getAttribute('src'), { method: 'HEAD' }).then(function (r) {
-    if (r.ok) btn.hidden = false;
-  }).catch(function () {});
-  btn.addEventListener('click', function () {
-    var label = btn.querySelector('.song-label');
-    if (audio.paused) {
-      audio.play().then(function () {
-        btn.setAttribute('aria-pressed', 'true');
-        label.textContent = 'Pause our song';
-      }).catch(function () {});
-    } else {
-      audio.pause();
-      btn.setAttribute('aria-pressed', 'false');
-      label.textContent = 'Play our song';
-    }
-  });
-})();
-
 /* Maps (Leaflet + OpenStreetMap, no API key). Each .map[data-pins] pins the elements its selector matches. */
 (function () {
   if (!window.L) return;
