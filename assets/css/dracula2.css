@@ -24,7 +24,6 @@
 .walk__stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; }
 .walk__title { position: absolute; z-index: 1; left: 0; right: 0; top: calc(var(--nav-h) + 2.6svh); padding: 0 1rem; text-align: center; text-shadow: 0 0 0.3rem #0a0103, 0 0 1.4rem #0a0103, 0 0 2.6rem #0a0103; }
 .walk__title p { margin: 0; }
-.walk__line { font-style: italic; font-size: clamp(1.35rem, min(6.3vw, 3.4svh), 2.1rem); line-height: 1.2; color: var(--gilt); }
 .walk__names { margin: 3.2svh 0 0; font: 400 min(30vw, 16.5svh) / 0.86 "Pinyon Script", cursive; color: var(--bone); }
 .walk__names span { display: block; white-space: nowrap; }
 .walk__names span:last-child { padding-left: 0.16em; }
