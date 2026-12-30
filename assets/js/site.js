@@ -1,5 +1,3 @@
-document.documentElement.classList.add('js');
-
 /* Phone menu */
 (function () {
   var nav = document.querySelector('.nav');
